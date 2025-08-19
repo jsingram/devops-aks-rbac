@@ -1,0 +1,54 @@
+// Remove all comments and fill in the placeholders with actual values.
+// Comments are not valid in JSON files.
+// This JSON file is used to define parameters for a custom role in Azure for
+// AKS development
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "aksClusterId": {
+      "value": "/subscriptions/<subscription-id>/resourceGroups/<aks cluster resource group name>/providers/Microsoft.ContainerService/managedClusters/<aks cluster name>"
+    },
+    "principalId": {
+      "value": "<object id of the group or user to assign this role to>"
+    },
+    "principalType": {
+      "value": "Group" // or "User" depending on the assignment
+    },
+    "targetNamespace": {
+      "value": "dev" // The namespace in the AKS cluster where this role applies
+    },
+
+    "roleName": {
+      "value": "AKS.DEV.Contributor.NoSecrets"
+    },
+    "roleDisplayName": {
+      "value": "AKS DEV Contributor (no-secrets)"
+    },
+    "roleDescription": {
+      "value": "Manage most resources within a specific AKS namespace (no Secrets; cannot modify namespace or resource quotas)."
+    },
+
+    "kubernetesPermissions": {
+      "value": [
+        "Microsoft.ContainerService/managedClusters/listClusterUserCredential/action",
+        "Microsoft.Authorization/*/read",
+        "Microsoft.Resources/subscriptions/read",
+        "Microsoft.Resources/subscriptions/resourceGroups/read"
+      ]
+    },
+
+    "kubernetesDataActions": {
+      "value": [
+        "Microsoft.ContainerService/managedClusters/apps/deployments/read",
+        "Microsoft.ContainerService/managedClusters/apps/replicasets/read",
+        "Microsoft.ContainerService/managedClusters/apps/replicasets/write",
+        "Microsoft.ContainerService/managedClusters/namespaces/read",
+        "Microsoft.ContainerService/managedClusters/pods/read",
+        "Microsoft.ContainerService/managedClusters/pods/write",
+        "Microsoft.ContainerService/managedClusters/pods/delete",
+        "Microsoft.ContainerService/managedClusters/services/read"
+      ]
+    }
+  }
+}
